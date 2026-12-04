@@ -16,8 +16,8 @@ A **IA** participa ativamente da decomposição e adaptação dos projetos, cons
 
 - **Frontend & Backend**: Next.js 15+ (App Router, Server Actions, TypeScript)
 - **Estilização**: Tailwind CSS v4
-- **Banco de Dados**: PostgreSQL (Neon) / SQLite (desenvolvimento local com zero-setup)
-- **ORM**: Prisma ORM v7
+- **Banco de Dados**: PostgreSQL 16+ (local ou gerenciado na nuvem via Neon)
+- **ORM**: Prisma ORM v7 (`@prisma/adapter-pg`)
 - **Autenticação**: Sessão segura via cookies HTTP-only, tokens JWT (`jose`) e hash de senhas (`bcryptjs`)
 - **Inteligência Artificial**: Google Gemini API (`@google/genai` com fallback inteligente local)
 - **Deploy**: Vercel + Neon
@@ -25,6 +25,8 @@ A **IA** participa ativamente da decomposição e adaptação dos projetos, cons
 ---
 
 ## 📦 Instalação e Execução
+
+> O guia completo e detalhado de instalação, estrutura das tabelas e roteiro de testes está disponível em [`spec.md`](./spec.md#8-instala%C3%A7%C3%A3o-e-execu%C3%A7%C3%A3o).
 
 ### 1. Clonar o repositório
 ```bash
@@ -37,19 +39,24 @@ cd MetaHabit
 npm install
 ```
 
-### 3. Configurar variáveis de ambiente
+### 3. Criar banco de dados e importar o script SQL
+```bash
+psql -U postgres -c "CREATE DATABASE metahabit;"
+psql -U postgres -d metahabit -f database/schema.sql
+```
+
+### 4. Configurar variáveis de ambiente
 Copie o arquivo `.env.example` para `.env`:
 ```bash
 cp .env.example .env
 ```
 Variáveis principais:
-- `DATABASE_URL`: `"file:./dev.db"` para SQLite local ou a string de conexão do Neon PostgreSQL.
-- `JWT_SECRET`: Segredo para assinatura de tokens de sessão.
+- `DATABASE_URL`: URL de conexão do PostgreSQL local ou do Neon Serverless Postgres.
+- `JWT_SECRET`: Segredo (mín. 32 caracteres) para assinatura de tokens de sessão.
 - `GEMINI_API_KEY`: Chave da API do Google AI Studio (opcional; o sistema possui fallback gracioso).
 
-### 4. Sincronizar banco de dados
+### 5. Gerar o Prisma Client
 ```bash
-npx prisma db push
 npx prisma generate
 ```
 

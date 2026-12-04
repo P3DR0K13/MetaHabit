@@ -4,6 +4,21 @@ Registro detalhado das decisões arquiteturais, revisões humanas sobre as propo
 
 ---
 
+## [1.1.0] - 2026-12-04
+
+### 🗄️ 8. Padronização para PostgreSQL, Script SQL e Guia de Instalação na Spec
+- **Revisão Humana & Problema Identificado:**
+  - Durante a revisão da entrega final, identificou-se que `prisma/schema.prisma` ainda estava configurado com `provider = "sqlite"` para testes locais, o que impediria a conexão com o PostgreSQL do **Neon** no deploy da Vercel.
+  - Além disso, o repositório precisava de um script SQL puro (`database/schema.sql`) e de uma seção detalhada de **Instalação e Execução** na `spec.md` para permitir a reprodução local por qualquer avaliador.
+- **Correções e Decisões Aplicadas:**
+  - Alteração de `prisma/schema.prisma` para `provider = "postgresql"`.
+  - Refatoração de `src/lib/db.ts` e `prisma.config.ts` para ler variáveis tanto de `.env.local` (usado pelo `neon deploy`) quanto de `.env` (usado na instalação local padrão), utilizando o driver adapter oficial `@prisma/adapter-pg` com `pg`.
+  - Criação de [`database/schema.sql`](database/schema.sql) com DDL completo das 8 tabelas, restrições de unicidade, chaves estrangeiras com `ON DELETE CASCADE` e dados fictícios iniciais de demonstração (`teste@metahabit.local`).
+  - Integração do projeto com o Neon (`neon.ts` e `.neon` ignorado pelo Git).
+  - Atualização de [`spec.md`](spec.md) com tabela completa de entidades, explicação de todas as variáveis do `.env.example`, passo a passo numerado de instalação e roteiro de testes.
+
+---
+
 ## [1.0.0] - 2026-11-13
 
 ### 📌 1. Reestruturação da Raiz do Repositório
